@@ -1,56 +1,56 @@
-# Welcome to your Expo app 👋
+# Fitmeal — UTS Pemrograman Mobile (React Native + Expo)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
-
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+## Menjalankan
 ```bash
-npm run reset-project
+npm install
+npx expo install --fix     # menyelaraskan versi paket dengan SDK Expo Go di HP kamu
+npx expo start             # scan QR dengan Expo Go (HP / iPad)
+npx expo start --web       # buka di browser
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Akun
+- Demo: `demo@moodkitchen.app` / `Demo1234`
+- Kode verifikasi Forgot Password (mock): `123456`
 
-### Other setup steps
+## Struktur
+- `navigation/` Root stack (Auth ↔ Main) + Bottom Tabs (sidebar kiri di layar lebar)
+- `screens/` 18 layar (6 auth + 5 tab + 7 stack)
+- `components/` komponen reusable
+- `context/` AuthContext (token + hash SHA-256) & AppContext (state + AsyncStorage)
+- `data/recipes.js` data dummy; `theme/` design tokens; `hooks/useResponsive.js`; `utils/`
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Fitur tambahan
+- **Artikel hidrasi** (`data/articles.js`, `screens/ArticleDetailScreen.js`): kenapa tubuh butuh air, kenapa kebutuhan berbeda, bahaya minum berlebihan, air dari makanan, kalkulator acuan EFSA & National Academies, dan daftar sumber.
+- **Resep Salad & Drinks**: 6 salad dan 6 minuman bergizi (ditandai 💧 bila hidrasi tinggi). Estimasi nutrisi bersifat perkiraan.
+- **Toko terdekat** (`screens/StoresScreen.js`): lokasi WAJIB diisi (GPS akurasi tinggi atau alamat manual). Menampilkan akurasi lokasi, toko dari OpenStreetMap (Overpass API), peta Leaflet, jarak, filter, dan tombol rute. Dari halaman resep, ada panduan jenis toko untuk tiap bahan.
+- Di web, GPS browser hanya aktif lewat `localhost` atau HTTPS. OpenStreetMap tidak memuat stok barang, jadi aplikasi menyarankan jenis toko, bukan ketersediaan bahan.
 
-## Learn more
+Setelah update: jalankan `npm install` lalu `npx expo install --fix`.
 
-To learn more about developing your project with Expo, look at the following resources:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Pembaruan terbaru
 
-## Join the community
+### Versi web
+```bash
+npm install
+npm run web          # mode pengembangan di browser (http://localhost:8081)
+npm run build:web    # hasil build statis ke folder dist/ (siap diunggah ke hosting statis)
+npm run serve:web    # coba hasil build secara lokal
+```
+GPS di browser hanya berjalan lewat **HTTPS atau localhost**. Saat dipublikasikan, pakai hosting ber-HTTPS (Netlify, Vercel, GitHub Pages, dll.).
 
-Join our community of developers creating universal apps.
+### Yang baru
+1. **Artikel kesehatan (7 artikel)** di tab *Artikel*: pencarian, filter kategori, ringkasan "Intinya", pengatur ukuran huruf (A / A / A) untuk pembaca lansia, dan sumber di tiap artikel. Topik: kebutuhan air (kenapa berbeda, bahaya minum berlebihan, air dari makanan), Isi Piringku, gula-garam-lemak, sayur & buah, hidrasi lansia, membaca label gizi, dan pangan lokal/tempe.
+2. **Lokasi wajib setelah login/daftar** (`LocationSetupScreen`): pilih tingkat akurasi (GPS presisi tinggi, seimbang, atau manual), cari alamat, ketuk peta atau geser pin, lihat lingkaran akurasi, dan pakai lokasi terakhir. Lokasi bisa diubah lewat Profil atau tab Peta. Saat logout, lokasi dihapus dan hanya disimpan sebagai "lokasi terakhir".
+3. **Tab Peta**: otomatis menampilkan toko/pasar/supermarket terdekat dari lokasi pengguna (OpenStreetMap), toko terdekat, jarak, tombol Rute (Google Maps), pencarian bahan (tempe, ikan, kangkung...), serta panduan bahan per resep dengan jumlah toko tiap jenis. Di layar lebar, peta dan daftar tampil berdampingan.
+4. **Resep baru (36)**: 21 khas Nusantara (Jawa, Sumatra, Bali & Nusa Tenggara, Kalimantan, Sulawesi, Maluku & Papua, termasuk jamu dan minuman tradisional) dan 15 masakan dunia (Mediterania, Timur Tengah & Afrika, Asia, Amerika). Filter *Nusantara/Dunia* dan filter daerah ada di tab Resep dan Home.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Catatan
+- Resep baru belum memiliki foto: tampil sebagai kartu emoji + asal daerah. Tambahkan `photo: '<id-unsplash>'` pada resep untuk memakai foto.
+- Angka gizi resep adalah perkiraan.
+- OpenStreetMap tidak memuat stok barang; aplikasi menyarankan jenis toko yang umumnya menjual bahan tersebut, dan data toko di beberapa daerah bisa belum lengkap.
+- Tab *Shopping* dipindah menjadi layar dari ikon keranjang di Home dan menu Profil agar tab bawah tidak terlalu sesak.
+
+## Gabungan FitMeal & Hidrasi
+- Pelacak minum harian di Home, target diatur dari kalkulator hidrasi.
+- Menu mancanegara (6 resep baru, daerah Eropa) dan Lawar Nangka.
