@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Fitmeal",
+    "slug": "mood-kitchen",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "scheme": "moodkitchen",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {},
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Fitmeal memakai lokasimu untuk mencari toko bahan makanan terdekat."
+        }
+      ]
+    ]
+  }
+}
